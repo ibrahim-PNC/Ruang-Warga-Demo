@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><title>RuangWarga - RW 05 Demo</title><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary":"#243472","primary-container":"#243472","on-primary":"#ffffff","primary-fixed":"#E9ECF5","primary-fixed-dim":"#94A5D5","on-primary-fixed":"#162048","on-primary-fixed-variant":"#243472","on-primary-container":"#EEF1FA","inverse-primary":"#57BF94","secondary":"#57BF94","secondary-container":"#E6F7F0","on-secondary":"#162048","on-secondary-container":"#162048","secondary-fixed":"#E6F7F0","secondary-fixed-dim":"#57BF94","on-secondary-fixed":"#162048","on-secondary-fixed-variant":"#243472","tertiary":"#94A5D5","tertiary-container":"#EEF1FA","on-tertiary":"#162048","on-tertiary-container":"#243472","tertiary-fixed":"#EEF1FA","tertiary-fixed-dim":"#94A5D5","on-tertiary-fixed":"#162048","on-tertiary-fixed-variant":"#4A5878","background":"#F7F9FC","on-background":"#162048","surface":"#F7F9FC","surface-bright":"#F7F9FC","surface-dim":"#D8E0EE","surface-tint":"#243472","surface-variant":"#EDF1F7","surface-container-lowest":"#FFFFFF","surface-container-low":"#F7F9FC","surface-container":"#EDF1F7","surface-container-high":"#E9ECF5","surface-container-highest":"#E1E7F2","on-surface":"#162048","on-surface-variant":"#4A5878","outline":"#7A86A3","outline-variant":"#D8E0EE","inverse-surface":"#243472","inverse-on-surface":"#FFFFFF","error":"#ba1a1a","on-error":"#ffffff","error-container":"#ffdad6","on-error-container":"#93000a"},"borderRadius":{"DEFAULT":"0.5rem","lg":"0.75rem","xl":"1rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-lg":"1.5rem","space-md":"1rem","margin":"2rem","margin-mobile":"1rem","gutter":"1.5rem","space-2xl":"3rem","space-xl":"2rem","space-xs":"0.25rem","gutter-mobile":"1rem"},"fontFamily":{"headline-lg":["Poppins","sans-serif"],"headline-md":["Poppins","sans-serif"],"label-lg":["Inter","sans-serif"],"display-lg-mobile":["Poppins","sans-serif"],"body-md":["Inter","sans-serif"],"body-lg":["Inter","sans-serif"],"body-sm":["Inter","sans-serif"],"label-md":["Inter","sans-serif"],"display-lg":["Poppins","sans-serif"],"label-sm":["Inter","sans-serif"],"headline-sm":["Poppins","sans-serif"]},"fontSize":{"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"body-sm":["13px",{"lineHeight":"18px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"display-lg":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}]}}}}</script><style id="ruangwarga-brand-overrides">
+  :root {
+    --rw-navy: #243472;
+    --rw-mint: #57BF94;
+    --rw-periwinkle: #94A5D5;
+    --rw-surface: #F7F9FC;
+    --rw-surface-alt: #EDF1F7;
+    --rw-text-primary: #162048;
+    --rw-text-secondary: #4A5878;
+    --rw-border: #D8E0EE;
+  }
+  html, body, p, div, span:not(.material-symbols-outlined), a, input, select, textarea, label, td, th, li,
+  [class*="font-body"], [class*="font-label"] {
+    font-family: 'Inter', sans-serif !important;
+  }
+  h1, h2, h3, h4, h5, h6,
+  h1 *:not(.material-symbols-outlined), h2 *:not(.material-symbols-outlined), h3 *:not(.material-symbols-outlined),
+  h4 *:not(.material-symbols-outlined), h5 *:not(.material-symbols-outlined), h6 *:not(.material-symbols-outlined),
+  button, button *:not(.material-symbols-outlined),
+  [role="button"], [role="button"] *:not(.material-symbols-outlined),
+  strong, b,
+  .font-bold:not(.material-symbols-outlined), .font-semibold:not(.material-symbols-outlined), .font-extrabold:not(.material-symbols-outlined),
+  [class*="font-display"]:not(.material-symbols-outlined), [class*="font-headline"]:not(.material-symbols-outlined),
+  a.bg-primary, a.bg-primary *:not(.material-symbols-outlined),
+  a.bg-primary-container, a.bg-primary-container *:not(.material-symbols-outlined),
+  a[class*="border"][class*="rounded"]:not(.material-symbols-outlined) {
+    font-family: 'Poppins', sans-serif !important;
+  }
+  span.material-symbols-outlined,
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+  }
+  body {
+    background-color: #F7F9FC !important;
+    color: #162048 !important;
+  }
+</style></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant/40"><div class="h-16 max-w-7xl mx-auto px-space-md lg:px-margin flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><img alt="Logo Ruang Warga" class="h-8 w-auto object-contain" src="../assets/logo-light.png"><span class="inline-flex items-center px-2 py-0.5 rounded-lg bg-surface-container-high text-primary font-label-sm text-label-sm">RW 05 Demo</span></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary font-label-lg"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="beranda" href="#">Beranda</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" data-path="laporan-publik" href="#">Laporan Publik</a><a aria-current="page" class="transition-colors text-primary font-label-lg" data-path="direktori-warga" href="#">Direktori Warga</a></nav><div class="flex items-center gap-space-sm sm:gap-space-md shrink-0"><a class="hidden sm:inline-flex items-center justify-center px-space-md py-1.5 rounded-lg border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors" data-path="masuk" href="#">Masuk</a><a class="inline-flex items-center justify-center px-space-md py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors" data-path="daftar-warga" href="#">Daftar Warga</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Breadcrumb & Live Verification Callout Bar -->
+<section class="w-full bg-surface-container-low py-space-sm px-space-md lg:px-margin">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<nav class="flex items-center gap-space-xs flex-wrap">
+<a class="hover:text-primary transition-colors flex items-center gap-1" data-path="beranda" href="#">
+<span class="material-symbols-outlined text-[16px]">home</span>
+          Beranda
+        </a>
+<span class="text-outline-variant">/</span>
+<a class="hover:text-primary transition-colors" data-path="direktori-warga" href="#">Direktori</a>
+<span class="text-outline-variant">/</span>
+<span class="text-on-surface font-label-md">RW 05 — Demo Organization</span>
+</nav>
+<div class="flex items-center gap-space-xs text-tertiary">
+<span class="material-symbols-outlined text-primary text-[16px]">verified</span>
+<span>Terakhir diverifikasi: <strong>10 Mei 2026</strong> oleh Sekretariat RW</span>
+</div>
+</div>
+</section>
+<!-- Profile Hero Banner: Utilitarian Civic Masterpiece -->
+<section class="w-full bg-surface-container-lowest px-space-md lg:px-margin py-space-xl">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-xl">
+<div class="flex flex-col gap-space-sm max-w-3xl">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+            Organisasi Percontohan Mandiri • Pilot STACK 2026
+          </span>
+<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">domain</span>
+            Kelurahan Contoh, Area Demonstrasi
+          </span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">
+          Rukun Warga 05 — Demo Organization
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+          Mewadahi 5 Rukun Tetangga dengan estimasi 320 Kepala Keluarga. Berkomitmen mewujudkan tata kelola lingkungan yang tanggap, transparan, dan akuntabel berbasis data digital.
+        </p>
+<!-- Quick Snapshot Metrics -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md pt-space-sm">
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col">
+<span class="font-display-lg text-display-lg text-primary font-bold">5</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Rukun Tetangga</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col">
+<span class="font-display-lg text-display-lg text-primary font-bold">320+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Kepala Keluarga</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col">
+<span class="font-display-lg text-display-lg text-secondary font-bold">98.4%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Resolusi Aduan</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col">
+<span class="font-display-lg text-display-lg text-tertiary-container font-bold">2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Masa Bakti s/d 2027</span>
+</div>
+</div>
+</div>
+<!-- Action Cluster -->
+<div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col gap-space-sm shrink-0">
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary transition-colors" data-path="laporan-publik" href="#" style="background-color: rgb(36, 52, 114); color: rgb(255, 255, 255);">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+          Lihat Laporan Warga RW 05
+        </a>
+<a class="inline-flex items-center justify-center gap-space-xs px-space-lg py-3 rounded-lg bg-surface-container-low text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" data-path="direktori-warga" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          Kembali ke Direktori
+        </a>
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm mt-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px] mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Identitas fiktif ini digunakan untuk keperluan percontohan sistem partisipasi sipil mandiri tingkat RW.
+          </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Civic Tab Navigation -->
+<section class="w-full bg-surface-container-lowest sticky top-16 z-40 shadow-sm">
+<div class="max-w-7xl mx-auto px-space-md lg:px-margin">
+<div class="flex items-center gap-space-md overflow-x-auto" id="rw-tabs">
+<button class="py-space-md font-label-lg text-label-lg text-primary border-b-2 border-primary flex items-center gap-2 shrink-0 transition-colors" id="tab-btn-struktur" onclick="switchRwTab('struktur')" type="button">
+<span class="material-symbols-outlined text-[18px]">group</span>
+          Profil &amp; Struktur Kepengurusan
+        </button>
+<button class="py-space-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface flex items-center gap-2 shrink-0 transition-colors" id="tab-btn-layanan" onclick="switchRwTab('layanan')" type="button">
+<span class="material-symbols-outlined text-[18px]">badge</span>
+          Layanan Administrasi &amp; Jadwal
+        </button>
+<button class="py-space-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface flex items-center gap-2 shrink-0 transition-colors" id="tab-btn-regulasi" onclick="switchRwTab('regulasi')" type="button">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+          Regulasi &amp; Tata Tertib Lingkungan
+        </button>
+</div>
+</div>
+</section>
+<!-- Dynamic Content Container -->
+<div class="w-full max-w-7xl mx-auto px-space-md lg:px-margin py-space-xl">
+<!-- ================= TAB 1: PROFIL & STRUKTUR ================= -->
+<div class="flex flex-col gap-space-2xl" id="tab-content-struktur">
+<!-- Leadership Cards Bento -->
+<div class="flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-wider">SK Kepengurusan No. 04/RW05/KPTS/2024</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Struktur Inti Rukun Warga 05</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-tertiary font-label-sm text-label-sm" style="background-color: rgb(230, 247, 240); color: rgb(0, 108, 76); border: 1px solid rgb(114, 218, 173);">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+            Telah Disetujui Publik
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Ketua RW (Featured) -->
+<div class="md:col-span-1 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-primary/5 rounded-full pointer-events-none"></div>
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-label-sm text-label-sm uppercase tracking-wide">Ketua RW</span>
+<span class="material-symbols-outlined text-primary text-[24px]">workspace_premium</span>
+</div>
+<div class="flex items-center gap-space-md mb-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Close-up professional portrait of H. Sukirman, an approachable Indonesian neighborhood leader in his late fifties wearing a crisp batik shirt, calm and friendly expression, warm natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCa0Dje_73QzCAT97MS3Gj6uSF0MTsQMDuPhjbV2mCXYZRkWIEePNc9FTtnAxBjyJ1f7bIjuBzdsmcmWuiuZn43mWpmV9wLyFR-eloYaJmV2pICLdWW1cHfLQBdc-DB_fAmEVVv0ED5GzKs0Lbib5NRn8QoZrlFCLDl4sXtN4rnEBKtFhjSMEIXQfA7JBIlUfiVsBXPx8w02erEUjaL9OOHbxu0RsWHxD6WjiNTFkd">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">H. Sukirman</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Masa Bakti: 2024 — 2027</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-space-md">
+                Mengemban amanah warga untuk mempercepat modernisasi fasilitas lingkungan, transparansi iuran, serta peremajaan sistem keamanan siskamling mandiri.
+              </p>
+</div>
+<div class="pt-space-sm bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" style="color:#57BF94;">schedule</span>Ketersediaan:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Senin–Sabtu, 08.00–17.00 WIB</span>
+</div>
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span>Alamat Layanan:</span>
+<span class="font-label-sm text-label-sm text-on-surface text-right">Balai RW 05, Jl. Cempaka II No. 1</span>
+</div>
+</div>
+</div>
+<!-- Sekretaris RW -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-secondary font-label-sm text-label-sm uppercase tracking-wide">Sekretaris RW</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">assignment</span>
+</div>
+<div class="flex items-center gap-space-md mb-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Portrait of M. Ridwan, S.Kom., a tech-savvy Indonesian community secretary in his thirties, wearing smart casual attire in a bright neighborhood office, professional and welcoming." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjoZUH5Qz8DYmc4ux8vLR6zi20CAG_SRdl1nUFEuq-tNORW6QJX16gpKx5UDeJfitRB-Oq5a6RHjpTitZ65a4P6hKqUvNRZl-ipTCrPsu41Le23PMq6cbyAJmxGQUazP9c_WGgPx-mKMWvXSX9YcIvjGuBBCNumSR1HIpF58lHrg1Q12Fs7wzh8zie7Pz_9cr-ZXuiWPIUlOM8PG0C_GcAuyoWjwxU4pmLipIOpQQ">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">M. Ridwan, S.Kom.</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Arsip &amp; Layanan Digital</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Pengelolaan berkas administrasi kependudukan, pengantar kelurahan, dan fasilitator integrasi RuangWarga di RW 05.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" style="color:#57BF94;">schedule</span>Ketersediaan:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Senin–Jumat, 09.00–16.00 WIB</span>
+</div>
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span>Alamat Layanan:</span>
+<span class="font-label-sm text-label-sm text-on-surface text-right">Sekretariat Balai RW 05 (Loket A)</span>
+</div>
+</div>
+</div>
+<!-- Bendahara RW -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-tertiary font-label-sm text-label-sm uppercase tracking-wide">Bendahara RW</span>
+<span class="material-symbols-outlined text-tertiary text-[24px]">account_balance_wallet</span>
+</div>
+<div class="flex items-center gap-space-md mb-space-md">
+<img class="w-16 h-16 rounded-full object-cover shadow-sm" data-alt="Portrait of Hj. Endang Sulastri, an experienced Indonesian neighborhood treasurer in a neat modest hijab, smiling warmly with integrity and confidence inside a well-organized civic office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-BA21NtnhMD3ZNs9-1pHGbO2gVGBCHqVnXq59dksqIYBfhPMfcsoGBx7z39Dz6Q0lAcvMXkhAxOUIE8fO7UPSxvANyoE-URctG-JTG8WejrrrVRlaDk1g-2_tOPcm9RiIFbqwlfPWWfafFm1JE3TnKq1KXOj3QIFichHyoVIWH7gvV9jvxTGpjUWt0ImyEC0qBhrA2LPYV4w_MzoGcTaOwKSG2HrL-O5UgtIGeD-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Hj. Endang Sulastri</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Keuangan &amp; Iuran Sampah</p>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                Menjaga tata kelola kas lingkungan, pencatatan iuran kebersihan bulanan, serta pelaporan keuangan terbuka berkala kepada seluruh ketua RT.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm bg-surface-container-low rounded-lg p-space-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[15px]" style="color:#57BF94;">schedule</span>Ketersediaan:</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Selasa &amp; Sabtu, 10.00–15.00 WIB</span>
+</div>
+<div class="flex items-start justify-between gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 shrink-0"><span class="material-symbols-outlined text-[15px] text-primary">location_on</span>Alamat Layanan:</span>
+<span class="font-label-sm text-label-sm text-on-surface text-right">Loket Keuangan Balai RW 05</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Seksi Bidang Pelaksana Lingkungan -->
+<div class="flex flex-col gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-wider">Divisi Operasional Lapangan</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Seksi Khusus RW 05</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Seksi Keamanan & Ketertiban -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[28px]">shield</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Joko Prasetyo</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary font-label-sm text-label-sm">Koordinator Lapangan</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mb-space-xs">Seksi Keamanan &amp; Ketertiban (Trantib)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Mengkoordinasikan pos ronda malam di 5 RT, portal masuk perumahan, serta penanganan cepat insiden darurat lingkungan bersama Babinsa &amp; Bhabinkamtibmas setempat.
+              </p>
+<div class="mt-space-sm flex items-center gap-space-md text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">call</span> Pos Keamanan Utama Ext. 102</span>
+</div>
+</div>
+</div>
+<!-- Seksi Kebersihan & Lingkungan Hidup -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-start gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[28px]">eco</span>
+</div>
+<div class="flex flex-col flex-1">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Agus Hermanto</h3>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-label-sm text-label-sm">Koordinator Lapangan</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mb-space-xs">Seksi Kebersihan &amp; Lingkungan Hidup</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Bertanggung jawab atas jadwal armada pengangkutan sampah mandiri, program komposter warga, pembersihan saluran drainase, dan agenda kerja bakti bulanan.
+              </p>
+<div class="mt-space-sm flex items-center gap-space-md text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">recycling</span> TPS 3R Wilayah RW 05</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Koordinator Rukun Tetangga (RT 01 s/d RT 05) -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-wider">Jaringan Perwakilan Wilayah</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Koordinator 5 Rukun Tetangga (RT)</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant hidden sm:inline">Pembaruan: Mei 2026</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- RT 01 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">RT 01</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">68 KK</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-sm">Area Kenanga</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary mb-space-xs">
+                BH
+              </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bpk. Hartono</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ketua RT 01 Terpilih</p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-2 rounded text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Kenanga 1 - 5</span>
+</div>
+</div>
+<!-- RT 02 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">RT 02</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">62 KK</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-sm">Area Mawar</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary mb-space-xs">
+                BS
+              </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bpk. Supardi</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ketua RT 02 Terpilih</p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-2 rounded text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Mawar Raya</span>
+</div>
+</div>
+<!-- RT 03 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">RT 03</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">74 KK</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-sm">Area Melati</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary mb-space-xs">
+                IR
+              </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Ibu Ratna</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ketua RT 03 Terpilih</p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-2 rounded text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Blok Melati &amp; Taman</span>
+</div>
+</div>
+<!-- RT 04 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">RT 04</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">56 KK</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-sm">Area Flamboyan</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary mb-space-xs">
+                BH
+              </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bpk. Hendra</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ketua RT 04 Terpilih</p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-2 rounded text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Flamboyan Timur</span>
+</div>
+</div>
+<!-- RT 05 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-primary">RT 05</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-label-sm">60 KK</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-sm">Area Dahlia</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary mb-space-xs">
+                BB
+              </div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Bpk. Bambang</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Ketua RT 05 Terpilih</p>
+</div>
+<div class="mt-space-md pt-space-xs bg-surface-container-low p-2 rounded text-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jl. Dahlia Barat</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= TAB 2: LAYANAN PUBLIK & JADWAL ================= -->
+<div class="hidden flex flex-col gap-space-2xl" id="tab-content-layanan">
+<!-- Administrative Service Schedule Bento -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Main Card: Surat Pengantar -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">description</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Pelayanan Kependudukan</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Surat Pengantar RT/RW Lingkungan</h3>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+              Sekretariat RW 05 melayani penerbitan dan legalisir surat pengantar pengurusan administrasi kependudukan (KTP-el baru/rusak, Kartu Keluarga, Akta Kelahiran/Kematian, SKCK, dan Surat Keterangan Domisili Tempat Tinggal).
+            </p>
+<!-- Working Hours Highlight Box -->
+<div class="rounded-xl bg-surface-container-low p-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md mb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">schedule</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Senin s/d Jumat: 19.30 — 21.00 WIB</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lokasi: Balai Warga RW 05 (Lantai 1 Loket A)</p>
+</div>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm whitespace-nowrap">
+                Malam Hari (Khusus Warga Bekerja)
+              </span>
+</div>
+<h4 class="font-label-lg text-label-lg text-on-surface mb-space-xs">Persyaratan Wajib yang Perlu Disiapkan:</h4>
+<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                Membawa Surat Pengantar asli yang telah ditandatangani Ketua RT masing-masing.
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                Fotokopi Kartu Tanda Penduduk (KTP) pemohon dan Kartu Keluarga (KK).
+              </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check</span>
+                Bukti lunas iuran kebersihan/lingkungan bulan berjalan (dapat divalidasi via RuangWarga).
+              </li>
+</ul>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-outline-variant/30 flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>Biaya Layanan: <strong>Rp 0 (Gratis Tanpa Pungli)</strong></span>
+<span class="text-tertiary">Estimasi Cetak: 10 - 15 Menit</span>
+</div>
+</div>
+<!-- Right Side: Jadwal Operasional Rutin -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Garbage Routine -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-secondary font-label-sm text-label-sm uppercase font-bold">Sanitasi &amp; Kebersihan</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">delete</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pengangkutan Sampah Mandiri</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Armada gerobak motor mengambil sampah domestik terpilah di depan pagar rumah masing-masing.
+            </p>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">calendar_today</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Selasa, Kamis, &amp; Sabtu</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pukul 07.00 — 10.00 WIB pagi</p>
+</div>
+</div>
+</div>
+<!-- Kerja Bakti Routine -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="px-2.5 py-1 rounded-md bg-surface-container text-tertiary font-label-sm text-label-sm uppercase font-bold">Gotong Royong</span>
+<span class="material-symbols-outlined text-tertiary text-[24px]">diversity_3</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Kerja Bakti Lingkungan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+              Pembersihan saluran air sekunder, pemangkasan dahan pohon rawan tumbang, dan fogging preventif.
+            </p>
+<div class="p-space-sm bg-surface-container-low rounded-lg flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">event_repeat</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Minggu Pekan Pertama Setiap Bulan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pukul 06.30 — 09.30 WIB di seluruh RT 01 s/d RT 05</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ================= TAB 3: REGULASI & TATA TERTIB ================= -->
+<div class="hidden flex flex-col gap-space-lg" id="tab-content-regulasi">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="max-w-3xl flex flex-col gap-space-sm mb-space-lg">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Kesepakatan Musyawarah Warga RW 05</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Pedoman Ketertiban &amp; Kerukunan Lingkungan</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Disepakati bersama dalam Musyawarah Rukun Warga Tahun 2024 demi keamanan, kenyamanan, serta ketentraman hidup bertetangga yang berkeadaban.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">1</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Lapor Tamu Lebih Dari 1x24 Jam</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Setiap warga yang menerima tamu atau kerabat menginap wajib melaporkan identitas kepada Ketua RT setempat atau pos jaga melalui kanal RuangWarga.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">2</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Jam Tenang &amp; Batas Kebisingan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Jam tenang lingkungan diberlakukan mulai pukul 22.00 s/d 05.00 WIB. Suara musik keras, knalpot bising, atau aktivitas renovasi di luar jam ini memerlukan izin khusus RT.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">3</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Ketertiban Parkir Kendaraan Bermotor</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Kendaraan roda empat wajib diparkir di dalam garasi pekarangan masing-masing. Dilarang menutup badan jalan umum atau menghalangi akses hidran air darurat.
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-start gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-bold text-label-md shrink-0">4</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Pemilahan Sampah Rumah Tangga</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Warga diharapkan memisahkan sampah organik dan anorganik sebelum diangkut petugas TPS 3R untuk mendukung gerakan zero-waste komunitas.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Official Contacts, Physical Balai Address & Reporting Callout -->
+<div class="mt-space-2xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Balai RW & Map Location Card -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">location_on</span>
+<span class="font-label-sm text-label-sm uppercase text-primary font-bold tracking-wider">Lokasi Balai Pertemuan &amp; Sekretariat</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">Balai Warga RW 05</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+            Jl. Utama Lingkungan No. 01, RW 05, Kelurahan Contoh, Area Demonstrasi Prototype 12340
+          </p>
+<!-- Interactive Static Map Visualizer (data-location compliant) -->
+<div class="w-full h-56 rounded-xl bg-cover bg-center relative overflow-hidden shadow-inner flex items-end p-space-md" data-location="Balai Warga RW 05, Jakarta, Indonesia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD-DpNQ5_GF-SGKaTB3iskXvommHqFnqilsmrh2-BU06zJVfv8BHXIHcsbRbFgbQg-DIi9DyXo6phqtooxrHBLZSSnrtOAstZVs02-bVZMwWtl71-Y1t-r73rxuNhneq_QKeUI4gTN2SCW-djBdC9hiUVY-Q5QMbePqV9I9jKdmjUbhxhKvyKpFon909P5nWBjgNLoDf7uyh-bOizPLtco001mER1m3TcxjMHDVNKdz')">
+<div class="bg-surface-container-lowest/90 backdrop-blur-md p-space-sm rounded-lg flex items-center gap-space-sm shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">pin_drop</span>
+<span class="font-label-md text-label-md text-on-surface">Pusat Layanan Warga RW 05</span>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-md border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">mail</span>
+<a class="font-body-sm text-body-sm text-primary hover:underline" href="mailto:pengurus.rw05@demo.ruangwarga.id">pengurus.rw05@demo.ruangwarga.id</a>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">phone</span>
+<span>Hotline Balai: (021) 555-0199</span>
+</div>
+</div>
+</div>
+<!-- RuangWarga Civic Reporting Callout Banner -->
+<div class="lg:col-span-5 bg-gradient-to-br from-primary to-secondary text-on-primary rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+<div class="relative z-10">
+<div class="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center mb-space-md">
+<span class="material-symbols-outlined text-on-primary text-[26px]">campaign</span>
+</div>
+<span class="px-2.5 py-1 rounded bg-white/20 text-on-primary font-label-sm text-label-sm uppercase tracking-wide inline-block mb-space-xs">
+            Kanal Pengaduan Warga RW 05
+          </span>
+<h3 class="font-headline-md text-headline-md text-on-primary font-bold mb-space-sm">
+            Punya Keluhan atau Aspirasi Fasilitas di RW 05?
+          </h3>
+<p class="font-body-md text-body-md text-on-primary-container leading-relaxed">
+            Untuk mengajukan aspirasi atau kendala di lingkungan RW 05, silakan manfaatkan fitur Pelaporan Warga RuangWarga secara daring. Laporan Anda tercatat transparan dan langsung ditugaskan ke koordinator RT terkait.
+          </p>
+</div>
+<div class="relative z-10 pt-space-lg">
+<a class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-3 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-md hover:bg-surface-container-low transition-colors" data-path="laporan-publik" href="#">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+            Kirimkan Laporan Sekarang
+          </a>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Client-side Script for Seamless Tab Navigation -->
+<script>
+    function switchRwTab(tabKey) {
+      const tabs = ['struktur', 'layanan', 'regulasi'];
+      
+      tabs.forEach(tab => {
+        const btn = document.getElementById('tab-btn-' + tab);
+        const content = document.getElementById('tab-content-' + tab);
+        
+        if (tab === tabKey) {
+          content.classList.remove('hidden');
+          btn.className = 'py-space-md font-label-lg text-label-lg text-primary border-b-2 border-primary flex items-center gap-2 shrink-0 transition-colors';
+        } else {
+          content.classList.add('hidden');
+          btn.className = 'py-space-md font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface flex items-center gap-2 shrink-0 transition-colors';
+        }
+      });
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/40"><div class="max-w-7xl mx-auto px-space-md lg:px-margin py-space-xl"><div class="rounded-lg border-l-4 border-l-primary-container bg-surface-container-low p-space-md mb-space-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm"><div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">verified_user</span><div><p class="font-label-md text-label-md text-on-surface">Prototipe Percontohan Mandiri — RW 05 Demo Organization</p><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Data yang ditampilkan adalah simulasi kebutuhan validasi ide STACK 2026.</p></div></div><span class="inline-flex items-center self-start sm:self-center px-2.5 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm shrink-0">Mode Pengunjung Publik (Tanpa Login)</span></div><div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg pb-space-xl"><div class="md:col-span-6 flex flex-col items-start gap-space-sm"><img alt="Logo Ruang Warga" class="h-8 w-auto object-contain" src="../assets/logo-light.png"><p class="font-body-md text-body-md text-on-surface-variant max-w-md">Dari Laporan Warga Menuju Tindak Lanjut Nyata dan Akuntabel.</p></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase">Tautan Cepat</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="beranda" href="#">Beranda</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="laporan-publik" href="#">Laporan Publik</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="direktori-warga" href="#">Direktori Komunitas</a></div><div class="md:col-span-3 flex flex-col gap-space-xs"><span class="font-label-md text-label-md text-on-surface uppercase">Layanan Warga</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="masuk" href="#">Masuk</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="daftar-warga" href="#">Pendaftaran Warga</a></div></div><div class="pt-space-md border-t border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-space-xs text-center sm:text-left"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2026 RuangWarga. Hak Cipta Dilindungi Undang-Undang.</p><p class="font-body-sm text-body-sm text-on-surface-variant">Sistem Tata Kelola Lingkungan Rukun Warga Terbuka</p></div></div></footer>
+
+
+
+<script src="../shared/prototype-nav.js"></script></body></html>

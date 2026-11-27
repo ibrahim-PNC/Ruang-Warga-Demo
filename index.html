@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Warga — Prototype Interaktif</title>
+  <meta http-equiv="refresh" content="0; url=screens/pub_01_landing_page.html" />
+  <script>
+    try {
+      localStorage.removeItem("rw_session");
+      localStorage.removeItem("rw_redirect_after_login");
+      sessionStorage.removeItem("rw_session");
+      sessionStorage.removeItem("rw_redirect_after_login");
+      window.name = "";
+    } catch {}
+    window.location.replace("screens/pub_01_landing_page.html");
+  </script>
+</head>
+<body style="font-family: Poppins, sans-serif; background: #F7F9FC; color: #162048; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0;">
+  <div style="text-align: center; padding: 24px;">
+    <img src="assets/logo-light.png" alt="Ruang Warga" style="height: 56px; margin-bottom: 16px;" />
+    <p>Membuka prototipe Ruang Warga... <a href="screens/pub_01_landing_page.html" style="color: #243472; font-weight: 600;">Klik di sini jika tidak otomatis berpindah</a>.</p>
+  </div>
+</body>
+</html>
